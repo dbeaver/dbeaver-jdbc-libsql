@@ -64,4 +64,12 @@ public class LibSqlUtilsTest {
         Assertions.assertEquals("x''", LibSqlUtils.escape("x'"));
         Assertions.assertEquals("x'' OR ''1''=''1", LibSqlUtils.escape("x' OR '1'='1"));
     }
+
+    @Test
+    public void testQuote() {
+        Assertions.assertEquals("'table'", LibSqlUtils.quote("table"));
+        Assertions.assertEquals("''", LibSqlUtils.quote(""));
+        Assertions.assertEquals("'x'''", LibSqlUtils.quote("x'"));
+        Assertions.assertEquals("null", LibSqlUtils.quote(null));
+    }
 }

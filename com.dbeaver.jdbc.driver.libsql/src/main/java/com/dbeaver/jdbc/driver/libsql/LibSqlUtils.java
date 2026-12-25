@@ -17,6 +17,7 @@
 package com.dbeaver.jdbc.driver.libsql;
 
 import org.jkiss.code.NotNull;
+import org.jkiss.code.Nullable;
 import org.jkiss.utils.HttpUtils;
 
 import java.net.URI;
@@ -30,8 +31,12 @@ import java.util.regex.Matcher;
 
 public class LibSqlUtils {
 
-    public static String quote(String identifier) {
-        return "'" + identifier + "'";
+    /**
+     * Returns an SQL string literal, or SQL {@code null} if the identifier is null.
+     */
+    @NotNull
+    public static String quote(@Nullable String identifier) {
+        return identifier == null ? "null" : "'" + escape(identifier) + "'";
     }
 
     /**
