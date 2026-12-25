@@ -163,10 +163,7 @@ public class LibSqlDatabaseMetaData extends AbstractJdbcDatabaseMetaData<LibSqlC
             return executeQuery(sql.toString());
         }
 
-        String pkName = pkFinder.getName();
-        if (pkName != null) {
-            pkName = "'" + pkName + "'";
-        }
+        String pkName = LibSqlUtils.quote(pkFinder.getName());
 
         for (int i = 0; i < columns.length; i++) {
             if (i > 0) sql.append(" union ");
@@ -544,7 +541,7 @@ public class LibSqlDatabaseMetaData extends AbstractJdbcDatabaseMetaData<LibSqlC
 
                 Matcher matcher = PK_NAMED_PATTERN.matcher(rs.getString(1));
                 if (matcher.find()) {
-                    pkName = LibSqlUtils.unquote(LibSqlUtils.escape(matcher.group(1)));
+                    pkName = LibSqlUtils.unquote(matcher.group(1));
                     pkColumns = matcher.group(2).split(",");
                 } else {
                     matcher = PK_UNNAMED_PATTERN.matcher(rs.getString(1));
